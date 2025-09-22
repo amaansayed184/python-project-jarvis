@@ -7,6 +7,7 @@ import pyautogui
 import time as tt
 import random
 import psutil
+import os
 recognizer = sr.Recognizer()
 engine = pyttsx3.init()
 
@@ -34,9 +35,12 @@ def battery():
     else:
         speak("and your device is not on charging")
 def screenshot():
-    name_img= tt.time()
-    name_img=f'D:\\progg lang\\python\\venv\\screenshot\\{name_img}.png'
-    img=pyautogui.screenshot(name_img)
+    name_img = tt.time()
+    desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+    if not os.path.exists(desktop):
+        os.makedirs(desktop)
+    name_img = os.path.join(desktop, f"{name_img}.png")
+    img = pyautogui.screenshot(name_img)
     img.show()
 def flip():
     speak("flipping a coin")
